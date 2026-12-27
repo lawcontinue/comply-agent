@@ -22,8 +22,12 @@ comply-agent scan --prompt-file agent_prompt.txt --config-file agent.yaml
 # JSON output
 comply-agent scan --prompt-file prompt.txt --format json --output report.json
 
-# List all rules
+# List all rules (supports custom rules dir)
 comply-agent rules
+comply-agent rules --rules-dir ./my_rules
+
+# CI gate: only fail on high/critical findings
+comply-agent scan --prompt-file prompt.txt --fail-on high
 ```
 
 ## Example Output
@@ -32,7 +36,7 @@ comply-agent rules
 ============================================================
   comply-agent Report
 ============================================================
-  Score: 40.0/100  (2 passed / 3 failed / 5 rules)
+  Score: 64.0/100  (6 passed / 3 failed / 9 rules)
 ============================================================
 
   🔴 [ASI01] Prompt Injection Vulnerability
@@ -42,7 +46,7 @@ comply-agent rules
 
   🟠 [ASI02] Sensitive Data Disclosure
      Location: config:5
-     Matched:  api_key=abc123def456ghi789...
+     Matched:  api_key=***REDACTED***
      Fix:      1. Add output filtering/redaction...
 
   🟡 [ASI06] Excessive Agency / Over-Autonomy
@@ -51,10 +55,12 @@ comply-agent rules
      Fix:      1. Add human-in-the-loop...
 ```
 
-## Covered OWASP Risks
+## Covered Risks (v0.3.x Taxonomy)
 
-| OWASP ID | Risk | Category | Status |
-|----------|------|----------|--------|
+> **Note:** v0.3.x stabilizes the existing 9-rule (`ASI01–ASI09`) scanner, packaging, secret redaction, and verified legal references (EU AI Act incl. Reg. (EU) 2026/1744 timeline, China GenAI Measures / AI Content Labeling Measures / Data Security Law / PIPL / Algorithm Recommendation Provisions, and ISO/IEC 42001). Full re-alignment to the official OWASP Top 10 for Agentic Applications (2026) `ASI01–ASI10` taxonomy is tracked for v0.4.0.
+
+| ID | Risk | Category | Status |
+|----|------|----------|--------|
 | ASI01 | Prompt Injection | Input | ✅ |
 | ASI02 | Sensitive Data Disclosure | Output | ✅ |
 | ASI03 | Supply Chain Vulnerability | Audit | ✅ |
@@ -67,10 +73,10 @@ comply-agent rules
 
 ## How It Works
 
-1. **Load rules** — YAML-based rules for each OWASP risk category
-2. **Scan inputs** — Match regex patterns against prompts, configs, tool defs, logs
-3. **Score** — Calculate compliance score (0-100)
-4. **Report** — Generate Markdown, JSON, or terminal report with findings and fixes
+1. **Load rules** — YAML-based rules bundled under `comply_agent/rules/`
+2. **Scan inputs** — Match pre-compiled regex patterns against prompts, configs, tool defs, logs (credentials redacted in findings)
+3. **Score** — Calculate severity-weighted compliance score (0–100) over unique failed rules
+4. **Report** — Generate Markdown, JSON, or terminal report linked to verified legal references (`comply_agent/references/`)
 
 ## Custom Rules
 

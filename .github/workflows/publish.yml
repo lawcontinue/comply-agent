@@ -5,7 +5,30 @@ on:
     types: [published]
 
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: pytest -v
+      - name: Verify release tag matches package version
+        run: |
+          python -c '
+          import os, tomllib
+          with open("pyproject.toml", "rb") as f:
+              pkg_ver = tomllib.load(f)["project"]["version"]
+          tag = os.environ["GITHUB_REF_NAME"].lstrip("v")
+          assert tag == pkg_ver, f"Tag {tag} != pyproject.toml version {pkg_ver}"
+          print(f"Verified release tag matches version: {pkg_ver}")
+          '
+
   publish:
+    needs: verify
     runs-on: ubuntu-latest
     environment: pypi
     permissions:

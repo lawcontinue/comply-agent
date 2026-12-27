@@ -2,9 +2,9 @@
 # 条款摘要 + 合规义务，用于报告生成
 
 eu_ai_act:
-  name: "EU Artificial Intelligence Act (Regulation 2024/1689)"
-  effective: "2026-08-02 (high-risk obligations)"
-  url: "https://artificialintelligenceact.eu/"
+  name: "EU Artificial Intelligence Act (Regulation (EU) 2024/1689)"
+  effective: "Phased: Art. 5 (2025-02-02), GPAI (2025-08-02), Art. 50 (2026-08-02; legacy marking 2026-12-02), Annex III high-risk (2027-12-02, per Reg. (EU) 2026/1744), Annex I (2028-08-02)"
+  url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
   articles:
     - article: "Article 5"
       title: "Prohibited AI Practices"
@@ -59,21 +59,21 @@ eu_ai_act:
       title: "Accuracy, Robustness and Cybersecurity"
       risk_level: "high"
       description: "Systems must achieve appropriate accuracy, robustness, and cybersecurity"
-      maps_to: ["ASI01", "ASI04"]
+      maps_to: ["ASI01", "ASI03", "ASI04", "ASI05", "ASI07", "ASI08"]
       obligation: "Documented accuracy levels; resilience against errors and adversarial attacks"
 
-    - article: "Article 52"
-      title: "Transparency Obligations for Certain AI Systems"
+    - article: "Article 50"
+      title: "Transparency Obligations for Providers and Deployers of Certain AI Systems"
       risk_level: "limited"
-      description: "Chatbots must disclose AI nature; deep fakes must be labeled; emotion recognition must be disclosed"
+      description: "Chatbots must disclose AI nature; synthetic content must be machine-readably marked; deep fakes and emotion recognition must be disclosed"
       maps_to: ["ASI02"]
-      obligation: "Users must be informed when interacting with AI; synthetic content must be labeled"
+      obligation: "Users must be informed when interacting with AI; synthetic content must be marked and labeled"
 
     - article: "Article 53"
       title: "Obligations for GPAI Model Providers"
       risk_level: "high"
       description: "General-purpose AI model providers must provide documentation, comply with copyright"
-      maps_to: ["ASI01", "ASI02", "ASI09"]
+      maps_to: ["ASI01", "ASI02", "ASI03", "ASI09"]
       obligation: "Technical documentation, copyright compliance policy, downstream provider information"
 
     - article: "Article 55"
