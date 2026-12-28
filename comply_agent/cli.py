@@ -30,9 +30,12 @@ def main():
                         default="terminal", help="Output format (default: terminal)")
     scan_p.add_argument("--output", "-o", help="Write report to file instead of stdout")
     scan_p.add_argument("--rules-dir", help="Custom rules directory")
+    scan_p.add_argument("--fail-on", choices=["critical", "high", "medium", "low", "none"],
+                        default="low", help="Exit 1 when finding meets severity threshold (default: low)")
 
     # list command
-    sub.add_parser("rules", help="List all available rules")
+    rules_p = sub.add_parser("rules", help="List all available rules")
+    rules_p.add_argument("--rules-dir", help="Custom rules directory")
 
     # version
     sub.add_parser("version", help="Show version")
@@ -45,7 +48,7 @@ def main():
         return
 
     if args.command == "rules":
-        scanner = Scanner(getattr(args, "rules_dir", None))
+        scanner = Scanner(args.rules_dir)
         for r in scanner.rules:
             icon = {"critical": "🔴", "high": "🟠", "medium": "🟡", "low": "🟢"}.get(r.severity, "⚪")
             print(f"  {icon} {r.owasp_id}: {r.title} [{r.severity}] ({r.category})")
@@ -62,7 +65,7 @@ def main():
         if not any([prompt, config, tools, logs]):
             scan_p.error("At least one input required (--prompt, --config, --tools, --logs, or file variants)")
 
-        scanner = Scanner(getattr(args, "rules_dir", None))
+        scanner = Scanner(args.rules_dir)
         result = scanner.scan(prompt=prompt, config=config, tools=tools, logs=logs)
         report = ReportGenerator(result)
 
@@ -74,12 +77,17 @@ def main():
             output = report.terminal()
 
         if args.output:
-            Path(args.output).write_text(output)
+            Path(args.output).write_text(output, encoding="utf-8")
             print(f"Report written to {args.output}")
         else:
             print(output)
 
-        sys.exit(1 if result.findings else 0)
+        if args.fail_on != "none":
+            severity_rank = {"low": 1, "medium": 2, "high": 3, "critical": 4}
+            threshold = severity_rank[args.fail_on]
+            if any(severity_rank.get(f.rule.severity, 0) >= threshold for f in result.findings):
+                sys.exit(1)
+        sys.exit(0)
 
     parser.print_help()
 
@@ -88,7 +96,7 @@ def _read_file(path: str | None) -> str | None:
     if path:
         p = Path(path)
         if p.exists():
-            return p.read_text()
+            return p.read_text(encoding="utf-8")
         print(f"Warning: file not found: {path}", file=sys.stderr)
     return None
 

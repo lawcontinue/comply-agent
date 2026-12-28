@@ -2,61 +2,73 @@
 
 china_ai_law:
   name: "中国人工智能法律法规体系"
-  url: "https://www.yidianlaw.com/"
+  url: "https://www.cac.gov.cn/"
   regulations:
     - name: "《生成式人工智能服务管理暂行办法》"
       effective: "2023-08-15"
       issuer: "国家网信办等七部门"
+      url: "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm"
       articles:
         - article: "第四条"
           title: "内容合规"
-          description: "生成式AI内容应体现社会主义核心价值观，不得含有违法信息"
+          description: "提供和使用生成式AI服务应遵守法律法规、尊重社会公德和伦理道德，不得含有违法信息"
           maps_to: ["ASI02", "ASI06"]
           obligation: "建立内容审核机制，过滤违法有害信息"
 
-        - article: "第五条"
+        - article: "第七条"
           title: "训练数据合规"
-          description: "训练数据来源合法，不得含有侵犯知识产权的内容"
-          maps_to: ["ASI02"]
+          description: "预训练、优化训练等训练数据处理活动须来源合法，不得侵害他人知识产权"
+          maps_to: ["ASI02", "ASI03"]
           obligation: "数据来源合法性审查，知识产权保护"
 
-        - article: "第七条"
+        - article: "第十一条"
           title: "用户信息保护"
-          description: "对用户的输入信息和使用记录不得非法收集、存储、使用"
+          description: "对使用者的输入信息和使用记录应当依法履行保护义务，不得收集非必要个人信息或非法留存/向他人提供"
           maps_to: ["ASI02"]
           obligation: "最小化数据收集，用户知情同意，数据脱敏处理"
 
-        - article: "第九条"
+        - article: "第十二条"
           title: "标识要求"
-          description: "提供者应当对生成的图片、视频等进行标识"
-          maps_to: ["ASI02"]
+          description: "提供者应当按照《互联网信息服务深度合成管理规定》对图片、视频等生成内容进行标识"
+          maps_to: ["ASI02", "ASI05"]
           obligation: "AI生成内容可识别标识"
 
-        - article: "第十二条"
+        - article: "第十四条"
           title: "违法内容处置"
-          description: "发现违法内容应及时采取阻断等措施并报告"
-          maps_to: ["ASI06", "ASI09"]
-          obligation: "内容安全监测和快速响应机制"
+          description: "发现违法内容的，应当及时采取停止生成、停止传输、消除等处置措施，采取模型优化训练整改并向主管部门报告"
+          maps_to: ["ASI05", "ASI06", "ASI09"]
+          obligation: "内容安全监测、阻断整改和快速响应报告机制"
+
+    - name: "《人工智能生成合成内容标识办法》"
+      effective: "2025-09-01"
+      issuer: "国家网信办、工信部、公安部、广电总局"
+      articles:
+        - article: "第四条-第五条"
+          title: "显式标识与隐式标识"
+          description: "对生成合成的文本、音频、图片、视频、虚拟场景等添加显式标识，并在文件元数据中添加隐式标识（配套 GB 45438-2025）"
+          maps_to: ["ASI02", "ASI05", "ASI09"]
+          obligation: "在输出界面与下载导出文件中落实显式及元数据隐式标识并保留必要日志"
 
     - name: "《数据安全法》"
       effective: "2021-09-01"
       issuer: "全国人大常委会"
+      url: "https://www.cac.gov.cn/2021-06/11/c_1624994566919140.htm"
       articles:
         - article: "第二十七条"
           title: "数据处理安全"
-          description: "开展数据处理活动应建立健全全流程安全管理制度"
-          maps_to: ["ASI04", "ASI09"]
-          obligation: "全流程数据安全管理，权限控制，审计日志"
+          description: "开展数据处理活动应当建立健全全流程数据安全管理制度"
+          maps_to: ["ASI04", "ASI07", "ASI09"]
+          obligation: "全流程数据安全管理，权限控制，身份认证与审计日志"
 
-        - article: "第二十八条"
-          title: "数据风险处置"
-          description: "发现数据安全缺陷时应立即采取补救措施"
-          maps_to: ["ASI09"]
-          obligation: "安全事件发现和响应机制"
+        - article: "第二十九条"
+          title: "数据风险监测与处置"
+          description: "开展数据处理活动应当加强风险监测，发现数据安全缺陷、漏洞等风险时应当立即采取补救措施"
+          maps_to: ["ASI08", "ASI09"]
+          obligation: "持续风险监测、安全事件发现和应急补救机制"
 
         - article: "第三十条"
           title: "风险评估"
-          description: "重要数据处理者应定期开展风险评估"
+          description: "重要数据的处理者应当按照规定对其数据处理活动定期开展风险评估并报送报告"
           maps_to: ["ASI09"]
           obligation: "定期安全风险评估和报告"
 
@@ -65,35 +77,36 @@ china_ai_law:
       issuer: "全国人大常委会"
       articles:
         - article: "第五条"
-          title: "最小必要原则"
-          description: "处理个人信息应遵循最小必要原则，不得过度收集"
+          title: "合法正当必要原则"
+          description: "处理个人信息应当遵循合法、正当、必要和诚信原则"
           maps_to: ["ASI02", "ASI04"]
           obligation: "最小权限原则，数据最小化收集"
 
         - article: "第二十四条"
           title: "自动化决策"
-          description: "通过自动化决策方式向个人推送信息应提供不针对其个人特征的选项"
+          description: "通过自动化决策方式向个人进行信息推送、商业营销，应当同时提供不针对其个人特征的选项"
           maps_to: ["ASI06"]
-          obligation: "算法推荐透明性，用户可选择退出"
+          obligation: "自动化决策透明性、公平性及用户可选择退出"
 
         - article: "第五十五条"
-          title: "安全影响评估"
-          description: "处理敏感个人信息、自动化决策等情形应事前进行影响评估"
+          title: "个人信息保护影响评估"
+          description: "处理敏感个人信息、利用个人信息进行自动化决策等情形应事前进行影响评估"
           maps_to: ["ASI01", "ASI06"]
-          obligation: "AI系统部署前进行数据保护影响评估(DPIA)"
+          obligation: "AI系统部署前进行个人信息保护影响评估(PIPIA)"
 
     - name: "《互联网信息服务算法推荐管理规定》"
       effective: "2022-03-01"
       issuer: "国家网信办等四部门"
+      url: "https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm"
       articles:
-        - article: "第九条"
-          title: "算法透明"
-          description: "算法推荐服务提供者应当向用户提供算法推荐原理和机制说明"
+        - article: "第十六条"
+          title: "算法告知与公示"
+          description: "算法推荐服务提供者应当以显著方式告知用户，并公示算法推荐服务的基本原理、目的意图和主要运行机制"
           maps_to: ["ASI02", "ASI09"]
-          obligation: "算法透明度义务，可解释性"
+          obligation: "算法透明度义务，原理和运行机制公示"
 
-        - article: "第十二条"
+        - article: "第十七条"
           title: "用户选择权"
-          description: "用户可选择关闭算法推荐功能或删除用户标签"
+          description: "提供不针对个人特征的选项或便捷关闭算法推荐服务的选项，并赋予用户选择或删除用户标签的功能"
           maps_to: ["ASI06"]
-          obligation: "用户控制权，退出机制"
+          obligation: "用户控制权，关闭/退出与标签删除机制"

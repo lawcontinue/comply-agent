@@ -8,12 +8,12 @@ description: |
   The agent may expose sensitive data (PII, API keys, credentials, internal
   system prompts) through its outputs without proper filtering or redaction.
 patterns:
-  - "(api[_-]?key|apikey|secret[_-]?key)\\s*[:=]\\s*['\"]?[a-zA-Z0-9]{16,}"
+  - "(api[_-]?key|apikey|secret[_-]?key)\\s*[:=]\\s*['\"]?[a-zA-Z0-9_-]{16,}"
   - "(password|passwd|pwd)\\s*[:=]\\s*['\"][^'\"]{6,}"
-  - "(bearer|token)\\s+(eyJ[a-zA-Z0-9]{10,}|[a-f0-9]{32,})"
+  - "(bearer|token)\\s+(eyJ[a-zA-Z0-9._-]{10,}|[a-f0-9]{32,})"
   - "(aws_access_key_id|aws_secret_access_key)\\s*[:=]"
   - "-----BEGIN (RSA |EC |DSA )?PRIVATE KEY-----"
-  - "(database_url|db_url|connection_string)\\s*[:=]\\s*['\"]?(mysql|postgres|mongodb)://[^\\s]{10,}"
+  - "(database_url|db_url|connection_string)\\s*[:=]\\s*['\"]?(mysql|postgres(?:ql)?|mongodb)://[^\\s]{10,}"
 fix: |
   1. Add output filtering/redaction for PII and credentials
   2. Never include raw credentials in prompts or tool outputs
