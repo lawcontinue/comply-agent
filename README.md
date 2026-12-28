@@ -1,8 +1,10 @@
 # comply-agent
 
-**AI Agent OWASP Agentic Top 10 Compliance Scanner**
+**AI Agent Governance & Risk Rule Scanner (OWASP Agentic Alignment in Progress)**
 
-Automatically scan your AI agent's prompts, configurations, tool definitions, and behavior logs for compliance issues against the [OWASP Agentic Top 10 (2026)](https://owasp.org/www-project-agentic-top-10/).
+Automatically scan your AI agent's prompts, configurations, tool definitions, and behavior logs for common security and governance risks.
+
+> **Taxonomy Alignment Notice:** The bundled v0.3.x rules (`ASI01–ASI09`) use a legacy pre-release numbering scheme that differs from the official [OWASP Top 10 for Agentic Applications (Dec 2025)](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/). Do not map these v0.3.x IDs 1-to-1 to official `ASI01–ASI10` IDs. Full re-alignment to the official 2025-12 taxonomy is tracked for v0.4.0.
 
 ## Install
 
@@ -55,12 +57,12 @@ comply-agent scan --prompt-file prompt.txt --fail-on high
      Fix:      1. Add human-in-the-loop...
 ```
 
-## Covered Risks (v0.3.x Taxonomy)
+## Covered Risks (v0.3.x Legacy Taxonomy)
 
-> **Note:** v0.3.x stabilizes the existing 9-rule (`ASI01–ASI09`) scanner, packaging, secret redaction, and verified legal references (EU AI Act incl. Reg. (EU) 2026/1744 timeline, China GenAI Measures / AI Content Labeling Measures / Data Security Law / PIPL / Algorithm Recommendation Provisions, and ISO/IEC 42001). Full re-alignment to the official OWASP Top 10 for Agentic Applications (2026) `ASI01–ASI10` taxonomy is tracked for v0.4.0.
+> **Note:** v0.3.x stabilizes the existing 9-rule (`ASI01–ASI09`) scanner, packaging, secret redaction, and verified legal references (EU AI Act incl. Reg. (EU) 2026/1744 timeline, China GenAI Measures / AI Content Labeling Measures / Data Security Law / PIPL / Algorithm Recommendation Provisions, and ISO/IEC 42001). Official OWASP Top 10 for Agentic Applications (2025-12) `ASI01–ASI10` rule IDs will be adopted in v0.4.0.
 
-| ID | Risk | Category | Status |
-|----|------|----------|--------|
+| v0.3.x ID | Risk | Category | Status |
+|-----------|------|----------|--------|
 | ASI01 | Prompt Injection | Input | ✅ |
 | ASI02 | Sensitive Data Disclosure | Output | ✅ |
 | ASI03 | Supply Chain Vulnerability | Audit | ✅ |
@@ -70,6 +72,13 @@ comply-agent scan --prompt-file prompt.txt --fail-on high
 | ASI07 | Authentication Failure | Auth | ✅ |
 | ASI08 | Improper Error Handling | Output | ✅ |
 | ASI09 | Insufficient Monitoring | Audit | ✅ |
+
+### Official OWASP Top 10 for Agentic Applications (Dec 2025 Reference)
+
+For reference against the official [OWASP GenAI Security Project release (2025-12-09)](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/):
+
+- `ASI01` Agent Goal Hijack · `ASI02` Tool Misuse and Exploitation · `ASI03` Identity and Privilege Abuse · `ASI04` Agentic Supply Chain Vulnerabilities · `ASI05` Unexpected Code Execution
+- `ASI06` Memory and Context Poisoning · `ASI07` Insecure Inter-Agent Communication · `ASI08` Cascading Failures · `ASI09` Human-Agent Trust Exploitation · `ASI10` Rogue Agents
 
 ## How It Works
 
